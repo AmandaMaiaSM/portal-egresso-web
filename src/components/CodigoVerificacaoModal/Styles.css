@@ -1,0 +1,152 @@
+.cvm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cvm-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.cvm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cvm-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-primaria, #204181);
+}
+
+.cvm-titulo h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cvm-fechar {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  display: flex;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cvm-fechar:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.cvm-descricao {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.cvm-aviso-spam {
+  font-size: 13px;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.cvm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cvm-input-codigo {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 10px;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cvm-input-codigo:focus {
+  border-color: var(--cor-primaria, #204181);
+}
+
+.cvm-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cvm-input:focus {
+  border-color: var(--cor-primaria, #204181);
+}
+
+.cvm-erro {
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.cvm-btn-confirmar {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-primaria, #204181);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cvm-btn-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cvm-btn-reenviar {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: var(--cor-primaria, #204181);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cvm-btn-reenviar:disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}

@@ -1,0 +1,195 @@
+/* Reutiliza o mesmo sistema de layout/classes de ConfiguracaoAluno */
+
+/* LOGO DA EMPRESA */
+.empresa-logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.logo-hint {
+  font-size: 12px;
+  color: #888;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--cor-primaria);
+  object-fit: cover;
+  background-color: var(--cor-clara);
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  background-color: var(--cor-fundo-suave);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--cor-primaria);
+}
+
+.btn-edit-foto {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: var(--cor-destaque);
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  z-index: 10;
+}
+
+.btn-edit-foto:hover {
+  transform: scale(1.1);
+  background-color: var(--cor-secundaria);
+}
+
+
+/* PAGE */
+.config-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.config-header-aluno h1 {
+  font-size: 40px;
+  color: var(--cor-primaria);
+}
+
+.config-header-aluno p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* FEEDBACK */
+.config-feedback {
+  background-color: var(--cor-fundo-suave);
+  border-left: 4px solid var(--cor-sucesso);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.config-feedback.erro {
+  border-left-color: var(--cor-secundaria);
+  color: var(--cor-secundaria);
+}
+
+/* GRID */
+.config-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+.config-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+.input-field {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: var(--cor-neve-fria);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.config-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* BOTÕES */
+.btn-primario {
+  background-color: var(--cor-sucesso);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secundario-outline {
+  border: 2px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+  background: transparent;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-danger-outline {
+  border: 2px solid var(--cor-secundaria);
+  color: var(--cor-secundaria);
+  background: transparent;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ZONA DE RISCO */
+.danger-zone {
+  border: 1px solid var(--cor-secundaria);
+}
+
+.danger-title {
+  color: var(--cor-secundaria);
+}
+
+/* UTIL */
+.mt-20 {
+  margin-top: 20px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+}

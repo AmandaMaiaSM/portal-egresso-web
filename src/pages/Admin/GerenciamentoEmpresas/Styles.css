@@ -1,0 +1,656 @@
+
+/*GERENCIAMENTO DE EMPRESAS */
+
+.ge-container {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* CABEÇALHO */
+
+.ge-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ge-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-bottom: 4px;
+}
+
+.ge-header p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+/* BOTÕES GLOBAIS */
+
+.btn-ge-primario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-ge-primario:hover:not(:disabled) {
+  background: var(--cor-secundaria, #1a357a);
+}
+
+.btn-ge-primario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-ge-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--cor-escura, #374151);
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-ge-secundario:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+
+/* FILTROS */
+
+.ge-filtros {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.ge-filtros-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+}
+
+.ge-filtros-acoes {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 160px;
+  flex: 1;
+}
+
+.campo-filtro label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+  border-color: var(--cor-primaria);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(32, 65, 129, 0.08);
+}
+
+
+/* TABELA */
+
+.ge-tabela-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  overflow-x: auto;
+}
+
+.ge-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ge-tabela thead {
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ge-tabela th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.ge-tabela td {
+  padding: 14px 16px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+
+.ge-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ge-tabela tbody tr:hover {
+  background: #fafbfc;
+}
+
+/* Coluna nome com avatar */
+.td-nome {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.ge-tabela .empresa-avatar {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* STATUS BADGES — prefixo ge- para evitar conflito com CSS global */
+.ge-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ge-status-ativo   { background: #d1fae5; color: #065f46; }
+.ge-status-inativo { background: #fee2e2; color: #991b1b; }
+
+/* AÇÕES */
+.acoes-linha {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-acao {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-acao:hover {
+  transform: scale(1.08);
+}
+
+.btn-acao.editar    { background: rgba(59,130,246,.1);  color: #2563eb; }
+.btn-acao.resetar   { background: rgba(245,158,11,.12); color: #b45309; }
+.btn-acao.desativar { background: rgba(239,68,68,.1);   color: #dc2626; }
+.btn-acao.reativar  { background: rgba(16,185,129,.1);  color: #047857; }
+
+.btn-acao.editar:hover    { background: rgba(59,130,246,.2); }
+.btn-acao.resetar:hover   { background: rgba(245,158,11,.22); }
+.btn-acao.desativar:hover { background: rgba(239,68,68,.2); }
+.btn-acao.reativar:hover  { background: rgba(16,185,129,.2); }
+
+.btn-acao.btn-acao-label {
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CÓDIGO / IDENTIFICADOR */
+.ge-codigo {
+  font-size: 12px;
+  font-family: monospace;
+  background: #f3f4f6;
+  color: #374151;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+/* HINT ABAIXO DE CAMPO */
+.ge-hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* ESTADO VAZIO */
+.ge-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 24px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+
+/* MODAIS*/
+
+.ge-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ge-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.ge-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ge-modal-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.btn-fechar-modal {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  transition: color 0.2s, background 0.2s;
+}
+
+.btn-fechar-modal:hover {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+/* FORMULÁRIO */
+.ge-form {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ge-form-linha {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ge-form-linha .ge-campo {
+  flex: 1;
+  min-width: 180px;
+}
+
+.ge-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ge-campo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.ge-campo input,
+.ge-campo textarea,
+.ge-campo select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+.ge-campo input:focus,
+.ge-campo textarea:focus,
+.ge-campo select:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(32, 65, 129, 0.08);
+}
+
+.ge-campo-inline label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ge-campo-inline input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ge-info-senha {
+  font-size: 13px;
+  color: #6b7280;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
+.ge-erro {
+  font-size: 13px;
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.ge-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+
+/* RESPONSIVO*/
+
+@media (max-width: 768px) {
+  .ge-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ge-header h1 {
+    font-size: 18px;
+  }
+
+  .ge-filtros {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .ge-filtros-campos {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .campo-filtro {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .ge-filtros-acoes {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .ge-filtros-acoes .btn-ge-primario,
+  .ge-filtros-acoes .btn-ge-secundario {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .ge-tabela {
+    font-size: 13px;
+  }
+
+  .ge-tabela th,
+  .ge-tabela td {
+    padding: 10px 12px;
+  }
+
+  .ge-modal {
+    max-width: 100%;
+    margin: 0 8px;
+    border-radius: 10px;
+  }
+
+  .ge-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .ge-header h1 {
+    font-size: 16px;
+  }
+
+  .ge-tabela th,
+  .ge-tabela td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .ge-form {
+    padding: 16px;
+  }
+
+  .ge-modal-header {
+    padding: 16px;
+  }
+}
+
+
+/* MODAL CREDENCIAIS*/
+
+.ge-modal-credenciais {
+  max-width: 440px;
+}
+
+.credenciais-corpo {
+  padding: 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.credenciais-aviso {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.credenciais-box {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.credencial-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  gap: 12px;
+}
+
+.credencial-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.credencial-valor {
+  font-size: 15px;
+  color: #111827;
+  font-weight: 500;
+  word-break: break-all;
+  text-align: right;
+}
+
+.credencial-senha {
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  letter-spacing: 4px;
+}
+
+.credencial-divisor {
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.btn-copiar-credenciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  width: 100%;
+  background: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-copiar-credenciais:hover {
+  background: var(--cor-secundaria, #1a357a);
+}
+
+
+/* IMPORTAÇÃO EXCEL (compartilhado) */
+
+.ge-import-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ge-msg-import {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ge-msg-sucesso {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.ge-msg-erro-import {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.ge-msg-fechar {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.ge-msg-fechar:hover { opacity: 1; }

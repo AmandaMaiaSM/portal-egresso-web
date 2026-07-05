@@ -1,0 +1,113 @@
+
+/* OVERLAY — bloqueia o portal inteiro até a senha ser trocada */
+
+.overlay-primeiro-acesso {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-primeiro-acesso {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.modal-pa-icone {
+  width: 64px;
+  height: 64px;
+  background: rgba(32, 65, 129, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--cor-primaria);
+}
+
+.modal-primeiro-acesso h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-bottom: 10px;
+}
+
+.modal-primeiro-acesso p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.form-pa {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.campo-pa {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-pa label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-escura);
+}
+
+.campo-pa input {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.campo-pa input:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(32, 65, 129, 0.1);
+}
+
+.erro-pa {
+  font-size: 13px;
+  color: var(--cor-aviso, #e53e3e);
+  background: rgba(229, 62, 62, 0.08);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.btn-pa-confirmar {
+  padding: 12px;
+  background: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btn-pa-confirmar:hover:not(:disabled) {
+  background: var(--cor-secundaria, #1a357a);
+}
+
+.btn-pa-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

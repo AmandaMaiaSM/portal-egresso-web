@@ -1,0 +1,46 @@
+.cand-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cand-admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cand-admin-header h1 { margin: 0; color: var(--cor-primaria); }
+.cand-admin-header p { margin: 4px 0 0; color: #6b7280; font-size: 14px; }
+
+.cand-admin-filtro {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.cand-admin-carregando { color: #6b7280; }
+
+.cand-admin-tabela-wrap {
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.cand-admin-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+.cand-admin-tabela th,
+.cand-admin-tabela td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 14px;
+}
+.cand-admin-tabela th { color: #6b7280; font-weight: 600; font-size: 13px; }
+.cand-admin-tabela tbody tr:hover { background: #f9fafb; }

@@ -1,0 +1,33 @@
+/* Badge de estágio de candidatura — fonte única de cores/forma */
+.status-candidatura {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  text-align: center;
+  width: fit-content;
+}
+
+.status-candidatura--andamento {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-candidatura--selecionado {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-candidatura--sucesso {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-candidatura--erro {
+  background: #fee2e2;
+  color: #991b1b;
+}

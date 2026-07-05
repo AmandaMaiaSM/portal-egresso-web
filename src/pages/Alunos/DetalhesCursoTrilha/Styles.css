@@ -1,0 +1,451 @@
+.detalhes-container-DetalhesCurso {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.detalhes-layout-DetalhesCurso {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 30px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.btn-voltar-topo-DetalhesCurso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-curso-DetalhesCurso {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  align-items: flex-start;
+}
+
+.banner-texto-DetalhesCurso {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-img-DetalhesCurso img {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.badges-DetalhesCurso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.badge-tema-DetalhesCurso {
+  background: #ffeded;
+  color: #ff4d4d;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badge-nivel-DetalhesCurso {
+  background: #eef2ff;
+  color: #4d6dff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.banner-texto-DetalhesCurso h1,
+.o-que-aprender-DetalhesCurso h2,
+.conteudo-lista-DetalhesCurso h2,
+.card-info-extra-DetalhesCurso h3,
+.card-instrutores-DetalhesCurso h3 {
+  margin: 0;
+  color: var(--cor-escura);
+}
+
+.banner-texto-DetalhesCurso h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.banner-texto-DetalhesCurso p {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.meta-info-DetalhesCurso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.meta-info-DetalhesCurso span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f7f8fb;
+}
+
+.o-que-aprender-DetalhesCurso,
+.conteudo-lista-DetalhesCurso {
+  margin-top: 22px;
+  background: white;
+  padding: 24px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.o-que-aprender-DetalhesCurso ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.o-que-aprender-DetalhesCurso li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #222;
+}
+
+.o-que-aprender-DetalhesCurso li svg {
+  flex: 0 0 auto;
+  color: var(--cor-primaria);
+  margin-top: 2px;
+}
+
+.conteudo-lista-DetalhesCurso {
+  display: grid;
+  gap: 16px;
+}
+
+.modulo-item-DetalhesCurso {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f7f8fb;
+  color: #222;
+}
+
+.coluna-sidebar-DetalhesCurso {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-info-extra-DetalhesCurso, .card-instrutores-DetalhesCurso {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.instrutor-DetalhesCurso {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+.avatar-DetalhesCurso {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.instrutor-DetalhesCurso strong,
+.instrutor-DetalhesCurso p,
+.instrutor-DetalhesCurso span {
+  display: block;
+  margin: 0;
+}
+
+.instrutor-DetalhesCurso p,
+.instrutor-DetalhesCurso span {
+  color: #666;
+}
+
+.btn-inscrever-DetalhesCurso {
+  width: 100%;
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: 15px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(32, 65, 129, 0.18);
+}
+
+.btn-inscrever-DetalhesCurso:hover {
+  opacity: 0.92;
+}
+
+/* ── Progresso (barra reutilizada) ── */
+.progresso-trilha-DetalhesCurso {
+  background: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-top: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.progresso-topo-DetalhesCurso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #555;
+}
+.dc-barra-bg {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dc-barra-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ── Loading ── */
+.dc-loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #888;
+}
+.dc-vazio {
+  color: #999;
+  font-size: 14px;
+}
+
+/* ── Módulo accordion ── */
+.dc-modulo {
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0;
+}
+.dc-modulo-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #f7f8fb;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  transition: background 0.15s;
+}
+.dc-modulo-header:hover {
+  background: #eef0f6;
+}
+.dc-modulo-titulo {
+  flex: 1;
+}
+.dc-modulo-prog {
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8edff;
+  color: var(--cor-primaria);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* ── Conteúdos ── */
+.dc-conteudos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.dc-conteudo {
+  border-top: 1px solid #eee;
+  padding: 16px 18px;
+  transition: background 0.15s;
+}
+.dc-conteudo-feito {
+  background: #f0faf5;
+}
+.dc-conteudo-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dc-tipo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f0f0f0;
+  color: #555;
+  flex-shrink: 0;
+}
+.dc-conteudo-titulo {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  color: #222;
+}
+.dc-check-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  color: #bbb;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.dc-check-btn:hover {
+  color: var(--cor-primaria);
+}
+.dc-check-btn.checked {
+  color: #16a34a;
+}
+
+/* ── Corpo do conteúdo ── */
+.dc-conteudo-corpo {
+  margin-top: 4px;
+}
+.dc-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+.dc-video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.dc-link-fallback {
+  margin: 4px 0;
+}
+.dc-link-fallback a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* ── Markdown ── */
+.dc-md-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #222;
+  padding: 4px 0;
+}
+.dc-md-body h1,.dc-md-body h2,.dc-md-body h3 {
+  color: var(--cor-primaria);
+  margin: 1em 0 0.4em;
+}
+.dc-md-body ul,.dc-md-body ol {
+  padding-left: 24px;
+}
+.dc-md-body code {
+  background: #f4f4f4;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+.dc-md-body pre {
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+.dc-md-body blockquote {
+  border-left: 3px solid var(--cor-primaria);
+  margin: 12px 0;
+  padding: 4px 14px;
+  color: #555;
+}
+.dc-md-body table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.dc-md-body th,.dc-md-body td {
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+}
+
+/* ── Sidebar extras ── */
+.dc-sidebar-prog {
+  margin-top: 16px;
+}
+.dc-sidebar-stats {
+  font-size: 12px;
+  color: #888;
+  margin-top: 6px;
+}
+.btn-inscrito {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* Estilo para mobile */
+@media (max-width: 900px) {
+  .detalhes-layout-DetalhesCurso {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-curso-DetalhesCurso {
+    flex-direction: column;
+  }
+
+  .banner-img-DetalhesCurso img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .modulo-item-DetalhesCurso {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,682 @@
+/* ABAS DO PERFIL */
+.perfil-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.perfil-tabs button {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.perfil-tabs button.ativa {
+  color: var(--cor-primaria, #2563eb);
+  border-bottom-color: var(--cor-primaria, #2563eb);
+  font-weight: 600;
+}
+
+/* BARRA DE COMPLETUDE */
+.perfil-completude {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.completude-label { font-size: 13px; color: #374151; font-weight: 600; }
+.completude-bar {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.completude-fill {
+  height: 100%;
+  background: var(--cor-destaque, #2563eb);
+  transition: width 0.3s ease;
+}
+
+/* CONTAINER PRINCIPAL */
+.dashboard-aluno {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  /*padding: 40px;*/
+  margin-left: var(--sidebar-collapsed-width);
+  max-width: 1200px;
+  width: 100%;
+  transition: margin-left var(--transition-speed);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-aluno {
+    margin-left: 0;
+  }
+}
+
+/* HEADER COM BUSCA */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  color: var(--cor-primaria);
+}
+
+/* TOPO PERFIL */
+.dashboard-topo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.info-aluno {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nome-aluno {
+  font-size: 28px;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.badge-aluno {
+  background: var(--cor-fundo-suave);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  width: fit-content;
+}
+
+/* AVATAR */
+.avatar-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--cor-primaria);
+  object-fit: cover;
+  background-color: var(--cor-clara);
+}
+
+/* Avatar quando não tem imagem */
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  background-color: var(--cor-fundo-suave);
+}
+
+/* Botão editar */
+.btn-edit-foto {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: var(--cor-destaque);
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  z-index: 10;
+}
+
+.btn-edit-foto:hover {
+  transform: scale(1.1);
+  background-color: var(--cor-secundaria);
+}
+
+/*  DIVISOR */
+.divisor-perfil {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--cor-primaria),
+    transparent
+  );
+  opacity: 0.3;
+  margin: 8px 0;
+  width: 100%;
+}
+
+
+/* CARD SOBRE MIM */
+.dashboard-card-bg {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  transition: 0.2s ease;
+}
+
+.dashboard-card-bg:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* TÍTULO */
+.titulo-bloco {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--cor-primaria);
+}
+
+/* TEXTAREA BONITO */
+.textarea-bio {
+  width: 100%;
+  min-height: 120px;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: #f9fafb;
+  resize: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+/* Focus elegante */
+.textarea-bio:focus {
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--cor-primaria);
+}
+
+
+/* BIO CARD */
+.bio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bio-texto {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}
+
+/* BOTÕES */
+.btn-editar {
+  background: transparent;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bio-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-salvar {
+  background: var(--cor-primaria);
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-salvar:hover {
+  opacity: 0.9;
+}
+/* BIO CARD */
+.bio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bio-texto {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}
+
+/* BOTÕES */
+.btn-editar {
+  background: transparent;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bio-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-salvar {
+  background: var(--cor-primaria);
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-salvar:hover {
+  opacity: 0.9;
+}
+
+/* VAGAS (CORRIGIDO)*/
+
+.titulo-secao-perfil {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--cor-primaria);
+}
+.vagas-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.vaga-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  border-bottom: 4px solid transparent;
+  transition: 0.3s;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.vaga-card:hover {
+  transform: translateY(-5px);
+  border-bottom: 4px solid var(--cor-primaria);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+.vaga-card h4 {
+  color: var(--cor-primaria);
+  margin: 8px 0;
+}
+
+.vaga-local {
+  font-size: 13px;
+  color: var(--cor-escura);
+}
+
+/* TABELA CANDIDATURAS*/
+.candidaturas-header,
+.candidaturas-linha {
+  display: grid;
+  grid-template-columns: 0.6fr 2fr 1.2fr 1fr 1fr;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.candidaturas-header {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  border-bottom: 1px solid var(--cor-fundo-suave);
+}
+
+.candidaturas-linha {
+  border-bottom: 1px solid var(--cor-fundo-suave);
+}
+
+.empresa-avatar {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: var(--cor-fundo-suave);
+  color: var(--cor-primaria);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+
+/* BOTÃO EDITAR PERFIL */
+.btn-editar-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-editar-perfil:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+/* LINKS DO PERFIL */
+.perfil-link {
+  font-size: 13px;
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.perfil-link:hover {
+  text-decoration: underline;
+}
+
+/* CARD DE VAGA CLICÁVEL (vagas recomendadas) */
+.vaga-card-clicavel {
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.vaga-card-tag-enviada {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* MODAL DETALHE DA VAGA (reaproveita .perfil-overlay) */
+.vaga-detalhe-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.vaga-detalhe-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.vaga-detalhe-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.vaga-detalhe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.vaga-detalhe-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.vaga-detalhe-corpo {
+  padding: 20px 24px;
+}
+
+.vaga-detalhe-corpo h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 8px;
+}
+
+.vaga-detalhe-corpo p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+  white-space: pre-line;
+}
+
+.vaga-detalhe-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 24px;
+}
+
+/* MODAL EDITAR PERFIL */
+.perfil-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.perfil-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.perfil-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.perfil-modal-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.perfil-modal-fechar {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  transition: color 0.2s, background 0.2s;
+}
+
+.perfil-modal-fechar:hover {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.perfil-modal-form {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.perfil-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-campo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.perfil-campo input,
+.perfil-campo select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #f9fafb;
+}
+
+.perfil-campo input:focus,
+.perfil-campo select:focus {
+  border-color: var(--cor-primaria);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(32, 65, 129, 0.08);
+}
+
+.perfil-erro {
+  font-size: 13px;
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.perfil-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .dashboard-aluno {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .nome-aluno {
+    font-size: 22px;
+  }
+
+  .titulo-secao-perfil {
+    font-size: 22px;
+  }
+
+  .vagas-grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Oculta colunas menos importantes da tabela de candidaturas no mobile */
+  .candidaturas-header,
+  .candidaturas-linha {
+    grid-template-columns: 0.5fr 2fr 1fr;
+  }
+
+  .candidaturas-header > :nth-child(4),
+  .candidaturas-header > :nth-child(5),
+  .candidaturas-linha > :nth-child(4),
+  .candidaturas-linha > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-topo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .badge-aluno {
+    margin: 0 auto;
+  }
+
+  .candidaturas-header,
+  .candidaturas-linha {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .candidaturas-header > :nth-child(1),
+  .candidaturas-linha > :nth-child(1) {
+    display: none;
+  }
+}

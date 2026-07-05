@@ -1,0 +1,155 @@
+/* ================================
+   HEADER
+   ================================ */
+
+.cabecalho-principal {
+  background: linear-gradient(135deg, var(--cor-primaria), #2c4f9e);
+  padding: 16px 4%;
+  border-radius: 0 0 30px 30px;
+}
+
+.menu-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo-iema {
+  height: 48px;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.logo-iema:hover {
+  transform: scale(1.05);
+}
+
+/* ================================
+   NAVEGAÇÃO — DESKTOP
+   ================================ */
+
+.links-navegacao {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.links-navegacao a {
+  color: var(--cor-clara);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.links-navegacao a:hover {
+  color: var(--cor-destaque);
+}
+
+/* ================================
+   BOTÃO ENTRAR
+   ================================ */
+
+.botao-entrar-header {
+  background-color: var(--cor-destaque);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.botao-entrar-header:hover {
+  background-color: #d96b0e;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   HAMBÚRGUER — oculto no desktop
+   ================================ */
+
+.btn-hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.btn-hamburger:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ================================
+   RESPONSIVO — MOBILE
+   ================================ */
+
+@media (max-width: 768px) {
+  .cabecalho-principal {
+    padding: 14px 5%;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .btn-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Links ficam ocultos por padrão no mobile */
+  .links-navegacao {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #1a357a;
+    border-radius: 12px;
+    padding: 12px 0;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Quando o menu está aberto */
+  .links-navegacao.aberto {
+    display: flex;
+  }
+
+  .links-navegacao a {
+    padding: 13px 24px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .links-navegacao a:last-of-type {
+    border-bottom: none;
+  }
+
+  .botao-entrar-header {
+    margin: 10px 16px 4px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-iema {
+    height: 38px;
+  }
+}

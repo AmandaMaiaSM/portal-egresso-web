@@ -1,0 +1,46 @@
+@import "../GerenciamentoEmpresas/Styles.css";
+
+.pre-header-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pre-msg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pre-msg-sucesso {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.pre-msg-fechar {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.pre-msg-fechar:hover {
+  opacity: 1;
+}
+
+.btn-acao:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+}

@@ -1,0 +1,320 @@
+/* ── Page ── */
+.ct-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ct-header h1 {
+  color: var(--cor-primaria);
+  font-size: 1.6rem;
+  margin: 0;
+}
+.ct-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ── Form ── */
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Section card ── */
+.ct-section-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.ct-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ct-section-title {
+  color: var(--cor-primaria);
+  font-size: 1.05rem;
+  margin: 0 0 20px;
+}
+.ct-section-head .ct-section-title {
+  margin: 0;
+}
+
+/* ── Grid layouts ── */
+.ct-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ct-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 16px;
+}
+
+/* ── Field ── */
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.ct-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+.ct-required {
+  color: var(--cor-primaria);
+}
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  padding: 11px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  background: #fff;
+}
+.ct-preview-imagem {
+  max-width: 160px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* ── Módulo ── */
+.ct-modulo {
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #fbfbfb;
+}
+
+.ct-modulo-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ct-grip {
+  color: #bbb;
+  flex-shrink: 0;
+}
+.ct-modulo-num {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+/* ── Botões de ordem (↑↓) ── */
+.ct-ordem-btns {
+  display: flex;
+  gap: 2px;
+}
+.ct-ordem-btns button {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 3px 5px;
+  cursor: pointer;
+  color: #555;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.ct-ordem-btns button:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+.ct-ordem-btns button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── Botão remover (X) ── */
+.ct-btn-remove {
+  background: none;
+  border: 1px solid #f0c0c0;
+  border-radius: 6px;
+  padding: 4px 7px;
+  cursor: pointer;
+  color: #c00;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.ct-btn-remove:hover {
+  background: #fff0f0;
+}
+.ct-btn-remove.sm {
+  padding: 3px 5px;
+}
+
+/* ── Conteúdos ── */
+.ct-conteudos {
+  margin-top: 8px;
+  border-top: 1px solid #ececec;
+  padding-top: 16px;
+}
+.ct-conteudos-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 0.05em;
+  margin: 0 0 12px;
+}
+
+.ct-conteudo {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.ct-conteudo-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ct-conteudo-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #999;
+  flex: 1;
+}
+
+/* ── Botões de adicionar ── */
+.ct-btn-add-mod {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ct-btn-add-mod:hover {
+  opacity: 0.88;
+}
+
+.ct-btn-add-cont {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: none;
+  color: var(--cor-primaria);
+  border: 1px dashed var(--cor-primaria);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 4px;
+}
+.ct-btn-add-cont:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* ── Markdown editor ── */
+.ct-md-editor .w-md-editor {
+  border-radius: 8px;
+  border: 1px solid #ddd !important;
+  font-size: 14px;
+  --color-canvas-default: #fff;
+  --color-fg-default: #222;
+  --color-border-default: #ddd;
+}
+.ct-md-editor .w-md-editor:focus-within {
+  border-color: var(--cor-primaria) !important;
+}
+
+/* força texto escuro na área de edição e preview */
+.ct-md-editor .w-md-editor-text-pre > code,
+.ct-md-editor .w-md-editor-text-input,
+.ct-md-editor .wmde-markdown,
+.ct-md-editor .w-md-editor-preview,
+.ct-md-editor .w-md-editor-content {
+  color: #222 !important;
+  background: #fff !important;
+}
+.ct-md-editor .w-md-editor-toolbar {
+  background: #f8f8f8 !important;
+  border-bottom: 1px solid #eee !important;
+}
+.ct-md-editor .w-md-editor-toolbar li > button {
+  color: #444 !important;
+}
+.ct-md-editor .w-md-editor-toolbar li > button:hover {
+  background: #eee !important;
+  color: #111 !important;
+}
+
+/* ── Sucesso ── */
+.ct-sucesso {
+  background: #e8f9f0;
+  color: #1a7a4a;
+  border: 1px solid #bbe8d0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ── Ações ── */
+.ct-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.ct-btn-submit {
+  background: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ct-btn-submit:hover:not(:disabled) {
+  opacity: 0.88;
+}
+.ct-btn-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 700px) {
+  .ct-row-2,
+  .ct-row-3 {
+    grid-template-columns: 1fr;
+  }
+  .ct-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

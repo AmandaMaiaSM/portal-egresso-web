@@ -1,0 +1,176 @@
+.vagas-MinhasCandidaturas-header-content h1 {
+  color: var(--cor-primaria);
+  font-size: 40px;
+}
+
+/* AÇÕES DA CANDIDATURA (status + cancelar) */
+.vaga-acoes-candidatura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn-cancelar-candidatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #dc2626;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-cancelar-candidatura:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: #dc2626;
+}
+
+.btn-cancelar-candidatura:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* cartão em coluna (topo + timeline + feedback) */
+.vaga-item-completo.coluna {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.candidatura-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* LINHA DO TEMPO */
+.candidatura-timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.tl-passo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 64px;
+  text-align: center;
+  position: relative;
+}
+
+.tl-bola {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tl-passo.feito .tl-bola { background: #16a34a; color: #fff; }
+.tl-passo.atual .tl-bola {
+  background: var(--cor-destaque, #2563eb);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.tl-rotulo { font-size: 11px; color: #6b7280; }
+.tl-passo.atual .tl-rotulo { color: #111827; font-weight: 600; }
+
+.candidatura-feedback {
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.btn-conversar-candidatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid #c7d2fe;
+  color: #2563eb;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-conversar-candidatura:hover { background: #eff6ff; }
+
+/* CONVITE DE ENTREVISTA */
+.candidatura-entrevista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.entrevista-info { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1e3a8a; }
+.entrevista-info a { color: #1d4ed8; }
+.entrevista-acoes { display: flex; gap: 8px; }
+.btn-confirmar-entrevista {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-recusar-entrevista {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.entrevista-status { font-size: 13px; font-weight: 600; }
+.entrevista-status.ok { color: #16a34a; }
+.entrevista-status.no { color: #dc2626; }
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .vagas-MinhasCandidaturas-header-content h1 {
+    font-size: 28px;
+  }
+
+  .candidatura-topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vaga-acoes-candidatura {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

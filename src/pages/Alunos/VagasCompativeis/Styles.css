@@ -1,0 +1,280 @@
+/* PÁGINA DE VAGAS */
+.vagas-page {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* FILTROS */
+.vagas-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vagas-filtros input,
+.vagas-filtros select {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.vagas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  gap: 20px;
+}
+.vagas-header-topo h1{
+  font-size: 40px;
+  color: var(--cor-primaria);
+}
+.vagas-header-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+
+
+/* LISTA DE VAGAS ESTILO LINHA */
+.vagas-lista-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vaga-item-completo {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.2s;
+}
+
+.vaga-item-completo:hover {
+  transform: translateX(8px);
+  border-left: 4px solid var(--cor-primaria);
+}
+
+.vaga-info-principal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vaga-avatar-empresa {
+  width: 45px;
+  height: 45px;
+  background: var(--cor-fundo-suave);
+  color: var(--cor-primaria);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.vaga-empresa-nome {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* TAGS */
+.tag-skill {
+  background: var(--cor-fundo-suave);
+  color: var(--cor-primaria);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* AÇÕES E BOTÃO */
+.vaga-acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.vaga-salario {
+  font-weight: 700;
+  color: var(--cor-sucesso);
+}
+.salario-indefinido {
+  color: #888;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.btn-candidatar {
+  background-color: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-candidatar:hover {
+  background-color: var(--cor-destaque);
+}
+
+.btn-ver-detalhes-vaga {
+  background: transparent;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ver-detalhes-vaga:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+/* MODAL DETALHE DA VAGA */
+.vaga-detalhe-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.vaga-detalhe-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.vaga-detalhe-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.vaga-detalhe-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.vaga-detalhe-fechar {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.vaga-detalhe-fechar:hover {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.vaga-detalhe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.vaga-detalhe-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.vaga-detalhe-corpo {
+  padding: 20px 24px;
+}
+
+.vaga-detalhe-corpo h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 8px;
+}
+
+.vaga-detalhe-corpo p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+  white-space: pre-line;
+}
+
+.vaga-detalhe-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 24px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 850px) {
+  .vagas-page {
+    padding: 20px;
+  }
+
+  .vagas-header-topo h1 {
+    font-size: 26px;
+  }
+
+  .vaga-item-completo {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .vaga-info-principal { flex-direction: column; }
+  .vaga-acoes { align-items: center; }
+  .input-busca { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .vagas-page {
+    padding: 12px;
+  }
+
+  .vagas-header-topo h1 {
+    font-size: 22px;
+  }
+
+  .btn-candidatar {
+    width: 100%;
+    padding: 10px;
+  }
+}

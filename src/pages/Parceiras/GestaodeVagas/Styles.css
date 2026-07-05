@@ -1,0 +1,711 @@
+.gestao-vagas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* HEADER */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+.page-header h1 {
+  color: var(--cor-primaria);
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid #eee;
+}
+
+.tabs button {
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #777;
+}
+
+.tabs button.active {
+  color: var(--cor-primaria);
+  border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* GRID */
+.vagas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.vaga-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vaga-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
+}
+
+.vaga-card h3 {
+  margin-top: 10px;
+}
+
+/* BADGE */
+.vaga-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.vaga-badge.ativa {
+  background: #e3fcef;
+  color: var(--cor-sucesso);
+}
+
+.vaga-badge.encerrada {
+  background: #ffebe6;
+  color: var(--cor-alerta);
+}
+
+/* PROGRESSO */
+.vaga-progress span {
+  font-size: 13px;
+  color: #555;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--cor-primaria);
+  transition: width 0.3s;
+}
+
+.progress-fill.alerta {
+  background: var(--cor-secundaria);
+}
+
+/* AÇÕES DO CARD DE VAGA */
+.vaga-acoes-gestao {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.btn-acao-vaga {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.btn-acao-vaga.candidatos {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+.btn-acao-vaga.candidatos:hover { background: rgba(99, 102, 241, 0.2); }
+
+.btn-acao-vaga.editar {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+}
+.btn-acao-vaga.editar:hover { background: rgba(59, 130, 246, 0.2); }
+
+.btn-acao-vaga.pausar {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+.btn-acao-vaga.pausar:hover { background: rgba(245, 158, 11, 0.22); }
+
+.btn-acao-vaga.reativar {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+.btn-acao-vaga.reativar:hover { background: rgba(16, 185, 129, 0.22); }
+
+.btn-acao-vaga.encerrar {
+  background: transparent;
+  border-color: #d1d5db;
+  color: #4b5563;
+}
+.btn-acao-vaga.encerrar:hover { background: #f3f4f6; }
+
+.btn-acao-vaga.excluir {
+  margin-left: auto;
+  background: transparent;
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+  padding: 8px 10px;
+}
+.btn-acao-vaga.excluir:hover { background: rgba(239, 68, 68, 0.1); border-color: #dc2626; }
+
+/* AÇÕES DO FORMULÁRIO (cadastro / edição) */
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-cancelar-edicao {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #4b5563;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-cancelar-edicao:hover { background: #f3f4f6; }
+
+/* BOTÃO (legado) */
+.btn-detalhes {
+  margin-top: auto;
+  background: transparent;
+  border: 2px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-detalhes:hover {
+  background: var(--cor-primaria);
+  color: white;
+}
+
+/* FORM */
+.form-card {
+  background: white;
+  padding: 32px;
+  border-radius: 14px;
+  max-width: 900px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.form-card h2 {
+  color: var(--cor-primaria);
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* tags */
+
+.tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.tags-input input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 150px;
+}
+
+.tag {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.tag button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-submit {
+  background: var(--cor-primaria);
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trilha-resumo {
+  margin: 12px 0 24px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .vagas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gestao-vagas-container {
+    gap: 20px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .tabs {
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .tabs button {
+    padding: 10px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .vaga-card {
+    padding: 18px;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 18px;
+  }
+}
+
+/* SELEÇÃO POR CHIPS (habilidades / etapas) */
+.chips-selecao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.chip:hover { background: #f3f4f6; }
+
+.chip-ativo {
+  background: var(--cor-destaque, #2563eb);
+  border-color: var(--cor-destaque, #2563eb);
+  color: #fff;
+}
+
+.chips-vazio { color: #9ca3af; font-size: 13px; }
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #374151;
+  margin: -8px 0 4px;
+}
+
+.form-ajuda {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+
+
+/* ================================================
+   MODAL RESUMO DA VAGA
+   ================================================ */
+.mr-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: mr-fade-in 0.18s ease;
+}
+
+@keyframes mr-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.mr-modal {
+  background: white;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  animation: mr-slide-up 0.2s ease;
+}
+
+@keyframes mr-slide-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.mr-loading {
+  padding: 60px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* HEADER */
+.mr-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.mr-header-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mr-header-texto h2 {
+  font-size: 1.3rem;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.mr-badge {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  width: fit-content;
+}
+.mr-badge.ativa    { background: #e3fcef; color: var(--cor-sucesso, #15803d); }
+.mr-badge.pausada  { background: #fef9c3; color: #92400e; }
+.mr-badge.encerrada { background: #ffebe6; color: var(--cor-alerta, #dc2626); }
+
+.mr-fechar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.mr-fechar:hover { color: #111; background: #f3f4f6; }
+
+/* BODY — dois painéis */
+.mr-body {
+  display: flex;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* ESQUERDA */
+.mr-esq {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mr-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+.mr-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+.mr-info-item svg {
+  color: var(--cor-primaria);
+  flex-shrink: 0;
+}
+
+.mr-capitalize { text-transform: capitalize; }
+
+.mr-datas {
+  display: flex;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.mr-datas strong { color: #374151; }
+
+.mr-secao h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.mr-descricao {
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mr-chip {
+  background: rgba(32, 65, 129, 0.08);
+  color: var(--cor-primaria);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* DIREITA */
+.mr-dir {
+  width: 300px;
+  flex-shrink: 0;
+  padding: 24px 22px;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.mr-dir-titulo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.mr-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mr-bloco-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+.mr-bloco-linha strong {
+  font-size: 1rem;
+  color: #111;
+}
+
+.mr-score-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.4s ease;
+}
+
+/* FUNIL */
+.mr-funil {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mr-funil-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mr-funil-rotulo {
+  width: 110px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mr-funil-barra {
+  flex: 1;
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mr-funil-fill {
+  height: 100%;
+  background: var(--cor-primaria);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.mr-funil-fill-reprovado {
+  background: #f87171;
+}
+
+.mr-funil-count {
+  width: 24px;
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #374151;
+  flex-shrink: 0;
+}
+
+.mr-funil-reprovado {
+  color: #dc2626;
+}
+
+.mr-sem-candidatos {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* CTA */
+.mr-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.mr-cta:hover {
+  background: var(--cor-secundaria);
+  transform: translateY(-1px);
+}
+
+/* RESPONSIVO */
+@media (max-width: 700px) {
+  .mr-body { flex-direction: column; }
+  .mr-esq  { border-right: none; border-bottom: 1px solid #f0f0f0; }
+  .mr-dir  { width: 100%; }
+  .mr-info-grid { grid-template-columns: 1fr; }
+}

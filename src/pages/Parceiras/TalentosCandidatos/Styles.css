@@ -1,0 +1,500 @@
+/* ===== CONTAINER PRINCIPAL ===== */
+.pagina-wrapper-talentosCandidatos {
+  display: flex;
+}
+
+.main-content-talentosCandidatos {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 24px;
+}
+
+/* ===== HEADER ===== */
+.secao-header-talentosCandidatos {
+  border-bottom: 1px solid rgba(32, 65, 129, 0.25);
+  padding-bottom: 12px;
+}
+
+.secao-header-talentosCandidatos h1 {
+  font-size: 2rem;
+  color: var(--cor-primaria);
+}
+
+/* ===== BLOCO VAGA (AGORA CORRETO) ===== */
+.bloco-vaga-talentosCandidatos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* ===== HEADER DA VAGA ===== */
+.header-vaga-talentosCandidatos {
+  width: 100%;
+  background: white;
+  border: none;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.header-vaga-info-talentosCandidatos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-vaga-talentosCandidatos h2 {
+  font-size: 1.4rem;
+  color: var(--cor-primaria);
+}
+
+.tag-setor-talentosCandidatos {
+  background-color: var(--cor-fundo-suave);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.icone-toggle-talentosCandidatos {
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+}
+
+/* ===== LISTA ===== */
+.grid-candidatos-talentosCandidatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* ===== CARD ===== */
+.cardtalentosCandidatos {
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== TEXTO ===== */
+.card-corpo-talentosCandidatos h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 6px;
+}
+
+.badge-curso-talentosCandidatos {
+  background-color: var(--cor-fundo-suave);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.biografia-preview-talentosCandidatos {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ===== FOOTER ===== */
+.card-footer-talentosCandidatos {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== BOTÕES ===== */
+.btn-primario-talentosCandidatos {
+  background-color: var(--cor-sucesso);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+}
+
+.btn-secundario-talentosCandidatos {
+  border: 1px solid var(--cor-primaria);
+  background: transparent;
+  color: var(--cor-primaria);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.btn-primario-talentosCandidatos {
+  cursor: pointer;
+}
+
+.btn-primario-talentosCandidatos:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.acoes-botoes-talentosCandidatos {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-rejeitar-talentos {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #dc2626;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.btn-rejeitar-talentos:hover { background: rgba(239, 68, 68, 0.08); }
+
+.btn-ver-curriculo-talentos {
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  align-self: flex-start;
+}
+
+/* ===== MODAL CURRÍCULO DO CANDIDATO ===== */
+.curriculo-overlay-talentos {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.curriculo-modal-talentos {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.curriculo-header-talentos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.curriculo-header-talentos h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.curriculo-curso-talentos {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.curriculo-fechar-talentos {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  flex-shrink: 0;
+}
+.curriculo-fechar-talentos:hover { color: #374151; background: #f3f4f6; }
+
+.curriculo-corpo-talentos {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.curriculo-meta-talentos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.curriculo-meta-talentos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.curriculo-secao-talentos h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 8px;
+}
+
+.curriculo-secao-talentos p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.curriculo-skills-talentos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.curriculo-skill-talentos {
+  background: var(--cor-fundo-suave, #f3f4f6);
+  color: var(--cor-primaria);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.curriculo-links-talentos {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.curriculo-links-talentos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cor-primaria);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.curriculo-links-talentos a:hover { text-decoration: underline; }
+
+/* ===== CONTROLES (vaga + busca) ===== */
+.talentos-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.talentos-select-vaga,
+.talentos-busca {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.talentos-select-vaga { min-width: 240px; }
+.talentos-busca { flex: 1; min-width: 220px; }
+
+/* ===== BARRA DE AÇÕES EM MASSA ===== */
+.talentos-massa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.talentos-massa-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.talentos-massa-acoes button {
+  padding: 6px 12px;
+  border: 1px solid #2563eb;
+  background: #fff;
+  color: #1d4ed8;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.talentos-massa-reprovar {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+.talentos-carregando { color: #6b7280; }
+
+/* ===== QUADRO KANBAN ===== */
+.kanban {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  align-items: flex-start;
+}
+
+.kanban-coluna {
+  flex: 0 0 260px;
+  background: #f8fafc;
+  border: 1px solid #eef0f2;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+.kanban-coluna.reprovados { background: #fef2f2; border-color: #fee2e2; }
+
+.kanban-coluna-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-weight: 700;
+  color: #374151;
+  font-size: 14px;
+  border-bottom: 1px solid #eef0f2;
+}
+.kanban-contador {
+  background: #e5e7eb;
+  color: #374151;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12px;
+}
+
+.kanban-cards {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.kanban-vazio { color: #cbd5e1; text-align: center; margin: 8px 0; }
+
+.kanban-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.kanban-card:active { cursor: grabbing; }
+.kanban-card h4 { margin: 6px 0 2px; font-size: 14px; color: #111827; }
+.kanban-curso { font-size: 12px; color: #6b7280; }
+
+.kanban-card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kanban-match {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.kanban-card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.kanban-link, .kanban-avancar, .kanban-reprovar {
+  border: none;
+  background: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.kanban-link { color: #2563eb; text-decoration: underline; }
+.kanban-avancar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.kanban-reprovar { color: #dc2626; }
+.kanban-reprovar:hover { background: #fef2f2; }
+
+/* ===== MODAL REPROVAR ===== */
+.reprovar-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  width: 100%;
+  max-width: 440px;
+}
+.reprovar-modal h3 { margin: 0 0 6px; color: #111827; }
+.reprovar-ajuda { font-size: 13px; color: #6b7280; margin: 0 0 12px; }
+.reprovar-modal textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  resize: vertical;
+}
+.reprovar-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.reprovar-acoes .talentos-massa-reprovar {
+  padding: 8px 14px;
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.entrevista-label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin: 10px 0 4px;
+}
+.reprovar-modal input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+.reprovar-acoes .kanban-avancar {
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .kanban-coluna { flex-basis: 80vw; }
+  .secao-header-talentosCandidatos h1 { font-size: 1.5rem; }
+}

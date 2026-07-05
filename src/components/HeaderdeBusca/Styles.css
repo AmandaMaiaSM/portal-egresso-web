@@ -1,0 +1,104 @@
+
+/* HEADER ALUNO */
+
+.header-aluno {
+  position: fixed;
+  top: 0;
+  /*border-radius: 20px;*/
+
+  /* SIDEBAR ABERTA */
+  left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+
+  height: 70px;
+  background-color: var(--cor-primaria);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1100;
+
+  /* ANIMAÇÃO SUAVE */
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+
+/* QUANDO SIDEBAR FECHAR */
+
+
+.layout-fechado .header-aluno {
+  left: var(--sidebar-collapsed-width);
+  width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* sino claro sobre o fundo escuro do header */
+.header-aluno .sino-btn { color: #fff; }
+.header-aluno .sino-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+
+/* LOGO */
+
+.logo-header {
+  height: 45px;
+  object-fit: contain;
+}
+
+
+/* HAMBÚRGUER — só aparece no mobile */
+
+.btn-hamburger-header {
+  display: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.btn-hamburger-header:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+  .header-aluno {
+    left: 0 !important;
+    width: 100% !important;
+    padding: 0 16px;
+  }
+
+  .header-left {
+    margin-left: 0;
+    gap: 12px;
+  }
+
+  .btn-hamburger-header {
+    display: flex;
+  }
+
+  .logo-header {
+    height: 38px;
+  }
+}

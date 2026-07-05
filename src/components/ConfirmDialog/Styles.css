@@ -1,0 +1,67 @@
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.confirm-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-titulo {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.confirm-mensagem {
+  margin: 0 0 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirm-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.confirm-btn-cancelar {
+  background: #fff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.confirm-btn-cancelar:hover { background: #f3f4f6; }
+
+.confirm-btn-ok {
+  background: var(--cor-destaque, #2563eb);
+  color: #fff;
+}
+
+.confirm-btn-perigo {
+  background: #dc2626;
+  color: #fff;
+}
+
+.confirm-btn-ok:hover { filter: brightness(0.95); }
+.confirm-btn-perigo:hover { background: #b91c1c; }

@@ -1,0 +1,242 @@
+/* SIDEBAR ADMIN */
+
+.sidebar-admin {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--cor-primaria);
+  color: var(--cor-clara);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  transition: width var(--transition-speed) ease;
+  overflow: hidden;
+}
+
+.sidebar-admin.fechada {
+  width: var(--sidebar-collapsed-width);
+}
+
+
+/* HEADER */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.btn-toggle-menu {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--cor-clara);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-toggle-menu:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* NAVEGAÇÃO */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+
+/* ITEM */
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-clara);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: rgba(242, 129, 29, 0.18);
+  border-left: 3px solid var(--cor-destaque);
+  padding-left: 9px;
+}
+
+
+/* TÍTULO DE SEÇÃO */
+
+.titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+  margin-top: 6px;
+}
+
+.titulo-secao:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cor-clara);
+}
+
+.titulo-secao span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seta-secao {
+  margin-left: auto;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+
+/* SUBMENU */
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 4px;
+}
+
+.submenu .nav-item {
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+
+/* SIDEBAR FECHADA */
+
+.sidebar-admin.fechada .nav-item {
+  justify-content: center;
+  padding: 9px;
+  gap: 0;
+}
+
+.sidebar-admin.fechada .nav-item:hover {
+  transform: none;
+}
+
+.sidebar-admin.fechada .nav-item.active {
+  padding-left: 9px;
+  border-left: none;
+  border-bottom: 3px solid var(--cor-destaque);
+}
+
+.sidebar-admin.fechada .titulo-secao {
+  justify-content: center;
+  padding: 8px;
+  gap: 0;
+  margin-top: 4px;
+}
+
+.sidebar-admin.fechada .titulo-secao span,
+.sidebar-admin.fechada .seta-secao,
+.sidebar-admin.fechada .sidebar-header h2,
+.sidebar-admin.fechada .submenu {
+  display: none;
+}
+
+
+/* FOOTER */
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
+}
+
+.botao-sair:hover {
+  color: #ff9090 !important;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+  .sidebar-admin {
+    position: fixed;
+    z-index: 1200;
+    height: 100%;
+  }
+
+  .sidebar-admin.fechada {
+    transform: translateX(-100%);
+  }
+}

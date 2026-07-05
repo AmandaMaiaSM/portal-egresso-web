@@ -1,0 +1,138 @@
+/* ============================================================
+   ANIMAÇÕES GLOBAIS
+   ============================================================ */
+
+
+/* --------------------------------
+   HEADER — slide down no load
+   -------------------------------- */
+
+.cabecalho-principal {
+  animation: slideDown 0.6s ease both;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --------------------------------
+   REVEAL — estado inicial (oculto)
+   -------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+/* Direções de entrada */
+[data-reveal],
+[data-reveal="up"]    { transform: translateY(36px); }
+[data-reveal="left"]  { transform: translateX(-48px); }
+[data-reveal="right"] { transform: translateX(48px); }
+[data-reveal="scale"] { transform: scale(0.92); }
+
+/* Estado visível */
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* --------------------------------
+   ENTRADA DE PÁGINA — portais autenticados
+   -------------------------------- */
+
+/* NÃO animar `transform` aqui: uma animação de transform deixa o container
+   promovido a uma layer composta, que passa a ser o "containing block" de
+   descendentes `position: fixed` — isso quebra os modais (overlay não cobre
+   a tela toda e fica centralizado só na área de conteúdo). Animar só opacity. */
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Containers de páginas internas */
+.ge-container,
+.curriculum-page,
+.vagas-page,
+.dashboard-aluno,
+.dashboard-admin,
+.config-aluno-page,
+.candidaturas-page,
+.trilhas-page,
+.historico-page,
+.talentos-page,
+.config-empresa-page {
+  animation: pageEnter 0.38s ease both;
+}
+
+
+/* --------------------------------
+   MICRO-INTERAÇÕES — cards e rows
+   -------------------------------- */
+
+/* Stat cards e cards de perfil: lift on hover */
+.stat-card,
+.dashboard-card-bg,
+.vaga-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.dashboard-card-bg:hover,
+.vaga-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Botões primários: leve escala */
+.btn-ge-primario,
+.btn-primario,
+.btn-candidatar,
+.btn-salvar-curriculo {
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-ge-primario:hover:not(:disabled),
+.btn-primario:hover,
+.btn-candidatar:hover,
+.btn-salvar-curriculo:hover {
+  transform: translateY(-1px);
+}
+
+
+/* --------------------------------
+   SIDEBAR — transição suave no header
+   -------------------------------- */
+
+.header-aluno {
+  transition: left 0.3s ease, width 0.3s ease, background 0.3s ease;
+}
+
+
+/* --------------------------------
+   REDUZIR MOVIMENTO
+   -------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: opacity 0.3s ease;
+    transform: none !important;
+  }
+
+  .ge-container,
+  .curriculum-page,
+  .vagas-page,
+  .dashboard-aluno,
+  .dashboard-admin,
+  .config-aluno-page,
+  .candidaturas-page,
+  .trilhas-page,
+  .historico-page,
+  .talentos-page,
+  .config-empresa-page {
+    animation: none;
+  }
+}

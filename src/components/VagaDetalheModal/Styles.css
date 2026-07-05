@@ -1,0 +1,84 @@
+.vaga-detalhe-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  padding: 16px;
+}
+
+.vaga-detalhe-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+}
+
+.vaga-detalhe-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.vaga-detalhe-header h2 { margin: 0; font-size: 20px; color: #111827; }
+
+.vaga-detalhe-fechar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.vaga-detalhe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.vaga-detalhe-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.vaga-detalhe-corpo h3 {
+  font-size: 14px;
+  color: #111827;
+  margin: 16px 0 6px;
+}
+
+.vaga-detalhe-corpo p { font-size: 14px; color: #374151; line-height: 1.55; margin: 0; }
+.pre-linha { white-space: pre-line; }
+
+.vaga-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vaga-skill-chip {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.vaga-detalhe-footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .vaga-detalhe-modal { padding: 18px; }
+}
