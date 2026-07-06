@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type FormEvent, type ChangeEvent } from "r
 import { Plus, Upload, Search, X, Pencil, Trash2, ClipboardList } from "lucide-react";
 import * as XLSX from "xlsx";
 import api from "../../../services/api";
+import { useConfirm } from "../../../components/ConfirmDialog/Index";
 import "./Styles.css";
 
 interface PreRegistro {
@@ -28,6 +29,7 @@ function formatarData(iso: string) {
 }
 
 export default function PreRegistroAlunos() {
+  const confirmar = useConfirm();
   const [registros, setRegistros] = useState<PreRegistro[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [busca, setBusca] = useState("");
@@ -137,7 +139,14 @@ export default function PreRegistroAlunos() {
   // ——— EXCLUSÃO ———
 
   async function handleDeletar(id: number) {
-    if (!window.confirm("Deseja remover este pré-registro?")) return;
+    const ok = await confirmar({
+      titulo: "Remover pré-registro",
+      mensagem: "Deseja remover este pré-registro?",
+      confirmar: "Remover",
+      cancelar: "Cancelar",
+      perigo: true,
+    });
+    if (!ok) return;
     try {
       await api.delete(`/pre-registro-aluno/${id}`);
       setRegistros((prev) => prev.filter((r) => r.id !== id));

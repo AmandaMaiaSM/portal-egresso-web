@@ -14,7 +14,8 @@ import iemagemTesteIEMA3 from "../../imagensdeTeste/iema-bacana-3.jpeg";
 interface Slide {
   titulo: string;
   texto: string;
-  botao: string;
+  botao: string;      // rótulo exibido no botão
+  link?: string;      // destino; o botão só aparece quando existir
   imagem: string;
 }
 
@@ -25,18 +26,21 @@ const SLIDES_PADRAO: Slide[] = [
     titulo: "Conectando histórias, construindo futuros",
     texto: "O Portal para o alunos do IEMA é um espaço dedicado ao acompanhamento da trajetória dos nossos ex-alunos.",
     botao: "Saiba Mais",
+    link: "#home",
     imagem: iemagemTesteIEMA1
   },
   {
     titulo: "Mantenha seu DNA IEMA vivo",
     texto: "Atualize seu perfil e compartilhe suas conquistas com a nossa comunidade acadêmica.",
     botao: "Ver Perfil",
+    link: "#home",
     imagem: iemagemTesteIEMA2
   },
   {
     titulo: "Oportunidades e Networking",
     texto: "Acesse vagas exclusivas e conecte-se com outros profissionais formados pelo IEMA.",
     botao: "Explorar",
+    link: "#home",
     imagem: iemagemTesteIEMA3
   }
 ];
@@ -52,10 +56,11 @@ const CarrosselHome = () => {
       .then((res) => {
         if (Array.isArray(res.data) && res.data.length > 0) {
           setSlides(
-            res.data.map((s: { titulo: string; subtitulo?: string; imagem_url: string }) => ({
+            res.data.map((s: { titulo: string; subtitulo?: string; imagem_url: string; link?: string | null }) => ({
               titulo: s.titulo,
               texto: s.subtitulo || "",
               botao: "Saiba Mais",
+              link: s.link?.trim() || undefined,
               imagem: s.imagem_url,
             }))
           );
@@ -93,9 +98,14 @@ const CarrosselHome = () => {
             <div className="conteudo-slide-overlay">
               <h2>{slide.titulo}</h2>
               <p>{slide.texto}</p>
-              <button className="botao-destaque">
-                {slide.botao}
-              </button>
+              {slide.link && (
+                <button
+                  className="botao-destaque"
+                  onClick={() => window.open(slide.link, "_blank", "noopener,noreferrer")}
+                >
+                  {slide.botao}
+                </button>
+              )}
             </div>
           </div>
         </SwiperSlide>
