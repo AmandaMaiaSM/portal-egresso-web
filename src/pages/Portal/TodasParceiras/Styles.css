@@ -65,22 +65,27 @@
 }
 
 .logo-container-parceiro {
-  width: 80px;
+  width: 140px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 15px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* sem fundo: apenas a imagem sobre o card principal */
+  background: transparent;
 }
 
 .logo-container-parceiro img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 88%;
+  max-height: 84%;
+  object-fit: contain;           /* logo inteiro, proporção preservada, com respiro */
 }
 
 .logo-placeholder {
-  width: 80px;
+  width: 80px;                   /* fallback (sem logo) circular */
   height: 80px;
   border-radius: 50%;
   background-color: var(--cor-primaria);

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Styles.css';
 import api from '../../services/api';
-import noticiaPlaceholder1 from '../../imagensdeTeste/iema-bacana-1-1.jpg';
 
 
 // 1. As interfaces ficam sempre fora da função do componente
@@ -47,7 +46,7 @@ const SecaoNoticias = ({ esconderBotao = false, filtro = '' }: SecaoNoticiasProp
         const lista = res.data.map((n) => ({
           id: n.id,
           tag: n.tag || "Notícia",
-          imagem: n.imagem_url || noticiaPlaceholder1,
+          imagem: n.imagem_url || "",
           titulo: n.titulo,
           data: n.data_publicacao
             ? new Date(n.data_publicacao).toLocaleDateString("pt-BR")
@@ -90,7 +89,7 @@ const SecaoNoticias = ({ esconderBotao = false, filtro = '' }: SecaoNoticiasProp
             onClick={() => navigate(`/painel-publico/noticia/${item.id}`)}
           >
             <span className="tag-noticia">{item.tag}</span>
-            <img src={item.imagem} alt={item.titulo} />
+            {item.imagem && <img src={item.imagem} alt={item.titulo} />}
             
             <div className="conteudo-noticia">
               <h3>{item.titulo}</h3>

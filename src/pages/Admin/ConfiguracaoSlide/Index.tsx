@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Trash2 } from "lucide-react";
 import api from "../../../services/api";
+import { useConfirm } from "../../../components/ConfirmDialog/Index";
 import "./Styles.css";
 
 interface Slide {
@@ -16,6 +17,7 @@ interface Slide {
 export default function ConfiguracaoSlide() {
   const [slides, setSlides] = useState<Slide[]>([]);
   const [preview, setPreview] = useState("");
+  const confirmar = useConfirm();
 
   const [form, setForm] = useState({
     titulo: "",
@@ -73,7 +75,13 @@ export default function ConfiguracaoSlide() {
   }
 
   async function removerSlide(id: number) {
-    if (!confirm("Excluir este slide?")) return;
+    const ok = await confirmar({
+      titulo: "Excluir slide",
+      mensagem: "Excluir este slide permanentemente?",
+      confirmar: "Excluir",
+      perigo: true,
+    });
+    if (!ok) return;
     try {
       await api.delete(`/slides/${id}`);
       carregar();

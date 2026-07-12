@@ -407,7 +407,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  /* acima do cabeçalho fixo (1100) e da sidebar mobile (1200) */
+  z-index: 1300;
   padding: 20px;
   animation: mr-fade-in 0.18s ease;
 }

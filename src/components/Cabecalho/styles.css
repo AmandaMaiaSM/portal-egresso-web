@@ -2,6 +2,13 @@
    HEADER
    ================================ */
 
+/* wrapper do header: estabelece um stacking context acima do conteúdo
+   da página (carrossel/Swiper), para o menu mobile abrir por cima */
+.container-cabecalho {
+  position: relative;
+  z-index: 1000;
+}
+
 .cabecalho-principal {
   background: linear-gradient(135deg, var(--cor-primaria), #2c4f9e);
   padding: 16px 4%;

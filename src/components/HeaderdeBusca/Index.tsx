@@ -1,5 +1,5 @@
 import { Menu } from "lucide-react";
-import logoIEMA from "../../assets/logoIEMA02-3.png";
+import logoIEMA from "../../assets/logosjuntas4_2.png";
 import NotificacaoSino from "../NotificacaoSino/Index";
 import "./Styles.css";
 

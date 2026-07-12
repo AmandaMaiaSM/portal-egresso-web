@@ -22,6 +22,8 @@
   line-height: 1.8;
   color: #333;
   margin-bottom: 20px;
+  /* preserva as quebras de linha/parágrafos digitados no admin */
+  white-space: pre-line;
 }
 
 .botao-voltar {

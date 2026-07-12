@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import logoIema from "../../assets/logoIEMA02-3.png";
+import logoIema from "../../assets/logosjuntas4_2.png";
 import "./styles.css";
 
 const Cabecalho = () => {
