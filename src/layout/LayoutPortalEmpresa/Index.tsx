@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Outlet } from "react-router-dom";
 import { KeyRound } from "lucide-react";
+import axios from "axios";
 
 import SideBarEmpresa from "../../components/SideBarEmpresas/Index";
 import HeaderBusca from "../../components/HeaderdeBusca/Index";
@@ -40,10 +41,15 @@ export default function LayoutPortalEmpresa() {
 
     setSalvando(true);
     try {
-      await api.put(`/users/${usuario!.id}`, { senha: novaSenha });
+      await api.put(`/users/me/senha`, { senha: novaSenha });
       atualizarUsuario({ ...usuario!, primeiro_acesso: false });
-    } catch {
-      setErro("Erro ao alterar a senha. Tente novamente.");
+    } catch (err) {
+      console.error("Falha ao definir senha (primeiro acesso):", err);
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.error ??
+          `Falha na requisição (status ${err.response?.status ?? "sem resposta"}).`
+        : "Erro ao alterar a senha. Tente novamente.";
+      setErro(msg);
     } finally {
       setSalvando(false);
     }
