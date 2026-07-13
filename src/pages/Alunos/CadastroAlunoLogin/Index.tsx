@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { AlertCircle } from "lucide-react";
 
 import logoIema from "../../../assets/logoIEMA02-2.png";
 import api from "../../../services/api";
@@ -12,9 +13,12 @@ export default function CadastroAluno() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    nome: "", email: "", telefone: "", senha: "",
+    nome: "", email: "", telefone: "", senha: "", confirmarSenha: "",
     cpf: "", curso_id: "", cidade: "", biografia: "",
   });
+
+  const senhasDivergem =
+    formData.confirmarSenha.length > 0 && formData.senha !== formData.confirmarSenha;
   const [cursos, setCursos] = useState<CursoOption[]>([]);
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
@@ -36,6 +40,10 @@ export default function CadastroAluno() {
   const handleCadastro = async (evento: React.FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
     setErro("");
+    if (formData.senha !== formData.confirmarSenha) {
+      setErro("As senhas não coincidem");
+      return;
+    }
     setCarregando(true);
     try {
       const { data } = await api.post("/users", {
@@ -150,9 +158,28 @@ export default function CadastroAluno() {
                 type="password"
                 id="senha"
                 placeholder="Senha"
+                className={senhasDivergem ? "input-erro" : undefined}
+                minLength={6}
                 onChange={handleChange}
                 required
               />
+
+              <input
+                type="password"
+                id="confirmarSenha"
+                placeholder="Confirme sua senha"
+                className={senhasDivergem ? "input-erro" : undefined}
+                minLength={6}
+                onChange={handleChange}
+                required
+              />
+
+              {senhasDivergem && (
+                <p className="mensagem-erro erro-inline-senha" role="alert">
+                  <AlertCircle size={16} aria-hidden="true" />
+                  As senhas não coincidem
+                </p>
+              )}
             </fieldset>
 
             {/* Acadêmico */}
@@ -184,7 +211,7 @@ export default function CadastroAluno() {
 
             {erro && <p className="mensagem-erro">{erro}</p>}
 
-            <button type="submit" className="btn-primario" disabled={carregando}>
+            <button type="submit" className="btn-primario" disabled={carregando || senhasDivergem}>
               {carregando ? "Enviando..." : "Finalizar Cadastro"}
             </button>
 

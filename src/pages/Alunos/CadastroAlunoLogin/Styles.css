@@ -97,6 +97,39 @@
   gap: 12px;
 }
 
+.form-cadastroLogin .erro-inline-senha {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #dc2626;
+
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* impede o ícone de encolher em telas estreitas */
+.form-cadastroLogin .erro-inline-senha svg {
+  flex-shrink: 0;
+}
+
+/* borda vermelha nos campos de senha durante o erro */
+.form-cadastroLogin input.input-erro,
+.form-cadastroLogin input.input-erro:focus {
+  border-color: #dc2626;
+}
+
+/* erro genérico do formulário (submit/API) também em vermelho */
+.form-cadastroLogin .mensagem-erro {
+  color: #dc2626;
+}
+
 .grupo-form-cadastroLogin legend {
   font-size: 0.85rem;
   color: var(--cor-escura);
