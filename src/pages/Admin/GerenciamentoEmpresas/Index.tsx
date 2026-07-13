@@ -1,6 +1,6 @@
 import { useState, useEffect, type FormEvent } from "react";
 import {
-  Plus, Search, X, Pencil, KeyRound, Copy, Check, Building2, PowerOff, Power,
+  Plus, Search, X, Pencil, KeyRound, Copy, Check, Building2, PowerOff, Power, Mail,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../../../services/api";
@@ -28,6 +28,7 @@ interface FiltroState {
 }
 
 interface Credenciais {
+  id: number;
   email: string;
   senha: string;
 }
@@ -54,6 +55,7 @@ export default function GerenciamentoEmpresas() {
   const [editando, setEditando] = useState<Empresa | null>(null);
   const [credenciais, setCredenciais] = useState<Credenciais | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
   // Form — criar
   const [formCriar, setFormCriar] = useState({
@@ -149,7 +151,7 @@ export default function GerenciamentoEmpresas() {
       setModalCriar(false);
 
       if (data.senha_inicial) {
-        setCredenciais({ email: formCriar.email, senha: data.senha_inicial });
+        setCredenciais({ id: data.user.id, email: formCriar.email, senha: data.senha_inicial });
       }
     } catch (err: any) {
       setErroCriar(err.response?.data?.error || "Erro ao cadastrar empresa.");
@@ -204,7 +206,7 @@ export default function GerenciamentoEmpresas() {
 
     try {
       const { data } = await api.post(`/users/${id}/reset-senha`);
-      setCredenciais({ email: data.email, senha: data.senha });
+      setCredenciais({ id, email: data.email, senha: data.senha });
     } catch (err: any) {
       toast.error(err.response?.data?.error || "Erro ao resetar senha.");
     }
@@ -239,6 +241,30 @@ export default function GerenciamentoEmpresas() {
     navigator.clipboard.writeText(texto);
     setCopiado(true);
     setTimeout(() => setCopiado(false), 2500);
+  }
+
+  // ——— ENVIAR CREDENCIAIS POR E-MAIL ———
+
+  async function handleEnviarCredenciais() {
+    if (!credenciais) return;
+    const ok = await confirmar({
+      titulo: "Enviar credenciais",
+      mensagem: `Enviar as credenciais de acesso para ${credenciais.email}?`,
+      confirmar: "Enviar",
+    });
+    if (!ok) return;
+
+    setEnviando(true);
+    try {
+      await api.post(`/users/${credenciais.id}/enviar-credenciais`, {
+        senha: credenciais.senha,
+      });
+      toast.success("Credenciais enviadas por e-mail.");
+    } catch (err: any) {
+      toast.error(err.response?.data?.error || "Erro ao enviar credenciais.");
+    } finally {
+      setEnviando(false);
+    }
   }
 
   // ——— HELPERS ———
@@ -614,22 +640,33 @@ export default function GerenciamentoEmpresas() {
                 </div>
               </div>
 
-              <button
-                className="btn-copiar-credenciais"
-                onClick={handleCopiarCredenciais}
-              >
-                {copiado ? (
-                  <>
-                    <Check size={16} />
-                    Copiado!
-                  </>
-                ) : (
-                  <>
-                    <Copy size={16} />
-                    Copiar credenciais
-                  </>
-                )}
-              </button>
+              <div className="credenciais-acoes">
+                <button
+                  className="btn-copiar-credenciais"
+                  onClick={handleCopiarCredenciais}
+                >
+                  {copiado ? (
+                    <>
+                      <Check size={16} />
+                      Copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} />
+                      Copiar credenciais
+                    </>
+                  )}
+                </button>
+
+                <button
+                  className="btn-enviar-credenciais"
+                  onClick={handleEnviarCredenciais}
+                  disabled={enviando}
+                >
+                  <Mail size={16} />
+                  {enviando ? "Enviando..." : "Enviar por e-mail"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

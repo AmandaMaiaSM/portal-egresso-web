@@ -609,6 +609,43 @@
   background: var(--cor-secundaria, #1a357a);
 }
 
+.credenciais-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.credenciais-acoes > button {
+  flex: 1 1 0;
+  min-width: 160px;
+}
+
+.btn-enviar-credenciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-enviar-credenciais:hover:not(:disabled) {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.btn-enviar-credenciais:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 
 /* IMPORTAÇÃO EXCEL (compartilhado) */
 
