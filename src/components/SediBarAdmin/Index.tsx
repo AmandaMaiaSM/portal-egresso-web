@@ -68,7 +68,7 @@ export default function SideBarAdmin({ menuAberto, setMenuAberto }: SideBarAdmin
       itens: [
         { path: "/painel-admin/gestao-depoimentos", label: "Gestão de Depoimentos", icon: <MessageSquare size={17} /> },
         { path: "/painel-admin/central-noticias",   label: "Central de Notícias",   icon: <Newspaper size={17} /> },
-        { path: "/painel-admin/painel-conexoes",    label: "Painel de Conexões",    icon: <Share2 size={17} /> },
+         /**{ path: "/painel-admin/painel-conexoes",    label: "Painel de Conexões",    icon: <Share2 size={17} /> },*/
         { path: "/painel-admin/painel-slides",      label: "Config. de Slides",     icon: <ImageIcon size={17} /> },
       ],
     },
