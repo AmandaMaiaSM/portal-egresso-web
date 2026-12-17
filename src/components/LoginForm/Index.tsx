@@ -34,8 +34,15 @@ export default function LoginAluno() {
       const usuario = await login(gmail, senha);
       redirecionar(usuario.tipo);
     } catch (e: unknown) {
-      const resp = (e as { response?: { data?: { email_nao_verificado?: boolean } } })?.response?.data;
-      if (resp?.email_nao_verificado) {
+      const resp = (e as {
+        response?: {
+          data?: { email_nao_verificado?: boolean; conta_desativada?: boolean; error?: string };
+        };
+      })?.response?.data;
+      if (resp?.conta_desativada) {
+        // credenciais corretas, mas a conta foi desativada pelo admin
+        setErro(resp.error || 'Sua conta está desativada. Entre em contato com a administração do portal.');
+      } else if (resp?.email_nao_verificado) {
         // credenciais corretas, mas e-mail ainda não confirmado
         setErroModal('');
         setModalAberto(true);
