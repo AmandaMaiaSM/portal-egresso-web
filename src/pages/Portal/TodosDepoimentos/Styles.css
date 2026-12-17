@@ -32,7 +32,7 @@
 .grid-depoimentos {
   display: grid;
   align-items: center;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px));
   justify-content: center;
   gap: 25px;
   padding: 20px 0;

@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Search, Trophy, Clock, Layers3, PlayCircle, ChevronRight, BookOpen, GraduationCap,
+  Search, Trophy, Clock, PlayCircle, ChevronRight, BookOpen, GraduationCap,
 } from 'lucide-react';
 import api from '../../../services/api';
 import GradientImageCard from '../../../components/GradientImageCard/Index';

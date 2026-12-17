@@ -50,12 +50,12 @@
 /* ── Grid layouts ── */
 .ct-row-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 .ct-row-3 {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
   gap: 16px;
 }
 
@@ -63,6 +63,7 @@
 .ct-field {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 6px;
   margin-bottom: 16px;
 }
@@ -77,6 +78,10 @@
 .ct-field input,
 .ct-field select,
 .ct-field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 11px 14px;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -310,7 +315,7 @@
 @media (max-width: 700px) {
   .ct-row-2,
   .ct-row-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ct-section-head {
     flex-direction: column;

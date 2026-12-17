@@ -1,7 +1,7 @@
 import './Styles.css';
 import { useNavigate } from 'react-router-dom';
 
-import trilhaCurso01 from '../../imagensdeTeste/trilhaCurso01.png';
+import { IMAGEM_PADRAO } from '../../utils/imagemPadrao';
 import ImageWithFallback from '../ImageWithFallback/Index';
 
 
@@ -23,7 +23,7 @@ const CardTrilha = ({ cursoId, titulo, categoria, nivel, tempo, imagem, progress
   return (
     <div className="card-trilha-Cd">
       <div className="card-header-Cd">
-        <ImageWithFallback src={imagem} fallbackSrc={trilhaCurso01} alt={titulo} />
+        <ImageWithFallback src={imagem} fallbackSrc={IMAGEM_PADRAO} alt={titulo} />
         <span className="badge" style={{ backgroundColor: 'var(--cor-destaque)' }}>
           {categoria}
         </span>

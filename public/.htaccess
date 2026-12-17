@@ -1,0 +1,10 @@
+# Hospedagem Apache/LiteSpeed (Hostinger): rotas do React Router (ex.: /painel-admin)
+# não existem como arquivos; entregue o index.html para que o app trate a rota.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

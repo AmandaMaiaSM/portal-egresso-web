@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, type FormEvent, type ChangeEvent } from "react";
-import { Plus, Upload, Search, X, Pencil, Trash2, GraduationCap } from "lucide-react";
+import { Plus, Upload, Download, Search, X, Pencil, Trash2, GraduationCap } from "lucide-react";
 import * as XLSX from "xlsx";
 import api from "../../../services/api";
+import { baixarModeloCatalogo } from "../../../utils/modeloPlanilha";
 import "../GerenciamentoEmpresas/Styles.css";
 
 interface Curso {
@@ -165,6 +166,14 @@ export default function GerenciamentoCursos() {
           <p>Gerencie os cursos disponíveis para alunos e vagas no portal.</p>
         </div>
         <div className="ge-import-acoes">
+          <button
+            className="btn-ge-secundario"
+            onClick={() => baixarModeloCatalogo({ arquivo: "modelo_cursos.xlsx", aba: "Cursos", item: "curso", exemplo: "Técnico em Informática" })}
+            title="Baixar a planilha modelo para importação"
+          >
+            <Download size={17} />
+            Baixar modelo
+          </button>
           <button className="btn-ge-secundario" onClick={() => inputFileRef.current?.click()} disabled={importando}>
             <Upload size={17} />
             {importando ? "Importando..." : "Importar Excel"}

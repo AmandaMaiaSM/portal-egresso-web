@@ -2,9 +2,9 @@ import { useLocation, Link, useNavigate } from "react-router-dom";
 import { useState, type ReactNode } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import {
-  Menu, LayoutDashboard, Monitor, MessageSquare, Newspaper, Share2, Image as ImageIcon,
-  Shield, Building2, Users, MapPin, PlusCircle, UserCheck,
-  BookOpen, BookMarked, Settings, LogOut, ChevronDown, ChevronRight, GraduationCap, Zap, ClipboardList,
+  Menu, LayoutDashboard, Monitor, MessageSquare, Newspaper, Image as ImageIcon,
+  Shield, Building2, Users,
+  BookOpen, BookMarked, LogOut, ChevronDown, ChevronRight, GraduationCap, Zap, ClipboardList,
 } from "lucide-react";
 import "./Styles.css";
 

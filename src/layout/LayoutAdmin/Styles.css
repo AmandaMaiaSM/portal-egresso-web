@@ -81,7 +81,8 @@
     transform: translateX(-100%);
   }
 
-  .main-area-admin {
+  .main-area-admin,
+  .layout-fechado .main-area-admin {
     margin-left: 0;
     width: 100%;
   }

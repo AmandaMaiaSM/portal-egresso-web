@@ -36,3 +36,32 @@ html {
 .content {
   padding-top: calc(var(--header-height) + 20px);
 }
+/* Campos de formulário nunca passam da largura do container
+   (evita que inputs, selects e "Escolher arquivo" estourem a tela no celular). */
+input,
+select,
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Painéis do admin: itens de grade podem encolher e o espaçamento
+   interno diminui no celular. */
+[class^="main-content-"] > *,
+[class*=" main-content-"] > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  [class^="dashboard-grid-"] {
+    padding: 16px 0;
+  }
+}
+
+/* As animações de entrada (data-reveal left/right) começam deslocadas 48px para
+   o lado; sem isto, no celular a página ganha rolagem horizontal até o elemento
+   aparecer. "clip" corta sem criar área de rolagem. */
+html,
+body {
+  overflow-x: clip;
+}

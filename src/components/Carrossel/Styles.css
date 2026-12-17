@@ -97,6 +97,11 @@
    ================================ */
 
 @media (max-width: 768px) {
+  .secao-carrossel {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .slide-wrapper {
     height: 260px;
   }
