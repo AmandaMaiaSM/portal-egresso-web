@@ -7,9 +7,7 @@ import "swiper/swiper.css";
 import "./Styles.css";
 import api from "../../services/api";
 
-import iemagemTesteIEMA1 from "../../imagensdeTeste/iema-bacana-1-1.jpg";
-import iemagemTesteIEMA2 from "../../imagensdeTeste/iema-bacana-2.jpeg";
-import iemagemTesteIEMA3 from "../../imagensdeTeste/iema-bacana-3.jpeg";
+import { IMAGEM_PADRAO } from "../../utils/imagemPadrao";
 
 interface Slide {
   titulo: string;
@@ -27,21 +25,21 @@ const SLIDES_PADRAO: Slide[] = [
     texto: "O Portal para o alunos do IEMA é um espaço dedicado ao acompanhamento da trajetória dos nossos ex-alunos.",
     botao: "Saiba Mais",
     link: "#home",
-    imagem: iemagemTesteIEMA1
+    imagem: IMAGEM_PADRAO
   },
   {
     titulo: "Mantenha seu DNA IEMA vivo",
     texto: "Atualize seu perfil e compartilhe suas conquistas com a nossa comunidade acadêmica.",
     botao: "Ver Perfil",
     link: "#home",
-    imagem: iemagemTesteIEMA2
+    imagem: IMAGEM_PADRAO
   },
   {
     titulo: "Oportunidades e Networking",
     texto: "Acesse vagas exclusivas e conecte-se com outros profissionais formados pelo IEMA.",
     botao: "Explorar",
     link: "#home",
-    imagem: iemagemTesteIEMA3
+    imagem: IMAGEM_PADRAO
   }
 ];
 

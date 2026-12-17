@@ -97,7 +97,12 @@
     margin-left: 0 !important;
   }
 
-  .content {
+  /* global.css desloca .content para a sidebar recolhida; no celular a
+     sidebar fica escondida, então o conteúdo ocupa a tela toda. */
+  .containerLayoutPortalAluno .content,
+  .containerLayoutPortalAluno.layout-fechado .content {
+    margin-left: 0;
+    min-width: 0;
     padding: 16px;
     padding-top: 80px;
   }

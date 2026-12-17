@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, type JSX } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Award, Clock3, Layers3, CheckCircle2, Circle, ChevronDown, ChevronUp, Play, FileText, BookOpen } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import toast from 'react-hot-toast';
 import api from '../../../services/api';
-import trilhaImg from '../../../imagensdeTeste/trilhaCurso01.png';
+import { IMAGEM_PADRAO } from '../../../utils/imagemPadrao';
 import ImageWithFallback from '../../../components/ImageWithFallback/Index';
 import './Styles.css';
 
@@ -251,7 +251,7 @@ export default function DetalhesCurso() {
           {/* Banner */}
           <section className="banner-curso-DetalhesCurso">
             <div className="banner-img-DetalhesCurso">
-              <ImageWithFallback src={curso.imagem_url} fallbackSrc={trilhaImg} alt={curso.titulo} />
+              <ImageWithFallback src={curso.imagem_url} fallbackSrc={IMAGEM_PADRAO} alt={curso.titulo} />
             </div>
             <div className="banner-texto-DetalhesCurso">
               <div className="badges-DetalhesCurso">

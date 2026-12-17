@@ -209,7 +209,11 @@
 
 @media (max-width: 900px) {
   .container-cadastro-login {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel-formulario-cadastro-login {
+    padding: 1.25rem;
   }
 
   .painel-visual-cadastro-login {
@@ -217,6 +221,6 @@
   }
 
   .grupo-form-cadastroLogin {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

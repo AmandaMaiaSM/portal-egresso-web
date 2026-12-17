@@ -129,8 +129,15 @@
 
 /* Responsividade */
 @media (max-width: 768px) {
+  .layoutlogin-aluno {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px;
+  }
   .container-login {
     flex-direction: column;
+    min-width: 0;
   }
   .painel-visual {
     padding: 20px;
